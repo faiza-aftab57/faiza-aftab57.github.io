@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Faiza Aftab | 3D Virtual Simulation Engineer</title>
+<meta name="description" content="Portfolio of Faiza Aftab, 3D Virtual Simulation Engineer. VR games, Unity, Unreal, Blender and reinforcement learning simulations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#04020c;--panel:rgba(14,10,34,.62);--line:rgba(0,240,255,.22);
+  --cyan:#00f0ff;--pink:#ff2bd6;--violet:#8a5cff;--text:#e8ecff;--muted:#9aa3c7;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.6;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;display:block}
+.scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
+.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+main,nav,footer{position:relative;z-index:2}
+a{color:inherit;text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;backdrop-filter:blur(10px);background:linear-gradient(180deg,rgba(4,2,12,.85),rgba(4,2,12,.2));border-bottom:1px solid rgba(0,240,255,.08)}
+.logo{font-family:Orbitron;font-weight:900;font-size:1.25rem;letter-spacing:.12em;color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+.logo span{color:var(--pink);text-shadow:0 0 12px var(--pink)}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{font-family:Orbitron;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);transition:.25s}
+nav ul a:hover{color:var(--cyan);text-shadow:0 0 10px var(--cyan)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:120px 6vw 60px}
+.tag{font-family:Orbitron;font-size:.75rem;letter-spacing:.35em;color:var(--pink);text-shadow:0 0 10px var(--pink);margin-bottom:18px}
+.tag::before{content:"";display:inline-block;width:40px;height:1px;background:var(--pink);box-shadow:0 0 8px var(--pink);vertical-align:middle;margin-right:14px}
+h1{font-family:Orbitron;font-weight:900;font-size:clamp(2.6rem,7.5vw,6.2rem);line-height:1;letter-spacing:.03em;position:relative}
+.glitch{position:relative;display:inline-block;color:#fff;text-shadow:0 0 18px rgba(0,240,255,.7),0 0 40px rgba(138,92,255,.5)}
+.glitch::before,.glitch::after{content:attr(data-text);position:absolute;left:0;top:0;width:100%;overflow:hidden}
+.glitch::before{color:var(--cyan);transform:translate(-2px,0);clip-path:inset(0 0 60% 0);animation:g1 3.2s infinite steps(1)}
+.glitch::after{color:var(--pink);transform:translate(2px,0);clip-path:inset(55% 0 0 0);animation:g2 2.7s infinite steps(1)}
+@keyframes g1{0%,92%{transform:none;opacity:0}93%{transform:translate(-4px,-1px);opacity:.9}96%{transform:translate(3px,1px)}100%{opacity:0}}
+@keyframes g2{0%,88%{transform:none;opacity:0}89%{transform:translate(4px,1px);opacity:.9}94%{transform:translate(-3px,0)}100%{opacity:0}}
+.role{font-family:Orbitron;font-size:clamp(1rem,2.2vw,1.5rem);color:var(--cyan);margin:22px 0 14px;min-height:1.6em}
+.role .cursor{display:inline-block;width:10px;background:var(--cyan);margin-left:4px;animation:blink 1s infinite;box-shadow:0 0 10px var(--cyan)}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:560px;color:var(--muted);font-size:1.05rem}
+.btns{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap}
+.btn{font-family:Orbitron;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;padding:15px 28px;border:1px solid var(--cyan);color:var(--cyan);position:relative;clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px);transition:.3s;background:rgba(0,240,255,.05);cursor:pointer}
+.btn:hover{background:var(--cyan);color:#020210;box-shadow:0 0 30px var(--cyan)}
+.btn.alt{border-color:var(--pink);color:var(--pink);background:rgba(255,43,214,.05)}
+.btn.alt:hover{background:var(--pink);color:#fff;box-shadow:0 0 30px var(--pink)}
+.scroll-hint{margin-top:70px;font-family:Orbitron;font-size:.65rem;letter-spacing:.4em;color:var(--muted)}
+.scroll-hint i{display:block;width:1px;height:50px;margin:12px 0 0 0;background:linear-gradient(var(--cyan),transparent);animation:drop 2s infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* SECTIONS */
+section{padding:110px 6vw}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:50px}
+.sec-head .num{font-family:Orbitron;color:var(--pink);font-size:.9rem;text-shadow:0 0 10px var(--pink)}
+.sec-head h2{font-family:Orbitron;font-size:clamp(1.7rem,3.5vw,2.6rem);letter-spacing:.06em}
+.sec-head .bar{flex:1;height:1px;background:linear-gradient(90deg,var(--line),transparent)}
+.panel{background:var(--panel);border:1px solid var(--line);backdrop-filter:blur(12px);position:relative}
+.panel::before,.panel::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cyan);filter:drop-shadow(0 0 6px var(--cyan))}
+.panel::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
+.panel::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+
+/* ABOUT */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}
+.about .panel{padding:36px}
+.about p{color:#c8cdea;margin-bottom:16px}
+.about strong{color:var(--cyan);font-weight:500}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.stat{padding:26px 20px;text-align:center}
+.stat b{display:block;font-family:Orbitron;font-size:1.9rem;color:var(--cyan);text-shadow:0 0 14px var(--cyan)}
+.stat:nth-child(even) b{color:var(--pink);text-shadow:0 0 14px var(--pink)}
+.stat span{font-size:.8rem;color:var(--muted);letter-spacing:.05em}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.skill-box{padding:32px}
+.skill-box h3{font-family:Orbitron;font-size:.85rem;letter-spacing:.25em;color:var(--pink);margin-bottom:22px;text-transform:uppercase}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{font-family:Orbitron;font-size:.85rem;padding:12px 18px;border:1px solid rgba(0,240,255,.35);color:#dff;background:rgba(0,240,255,.06);transition:.25s;letter-spacing:.06em}
+.chip:hover{border-color:var(--cyan);box-shadow:0 0 18px rgba(0,240,255,.5),inset 0 0 12px rgba(0,240,255,.25);transform:translateY(-3px)}
+
+/* PROJECTS */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:34px}
+.card{transform-style:preserve-3d;transition:transform .15s ease-out,box-shadow .3s;will-change:transform}
+.card:hover{box-shadow:0 0 40px rgba(0,240,255,.18),0 0 80px rgba(255,43,214,.08)}
+.thumb{position:relative;aspect-ratio:16/9;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;filter:saturate(1.15) contrast(1.05);transition:transform .6s}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,2,12,.9))}
+.play{position:absolute;z-index:2;left:50%;top:50%;width:74px;height:74px;transform:translate(-50%,-50%);border:2px solid var(--cyan);border-radius:50%;display:grid;place-items:center;background:rgba(4,2,12,.5);box-shadow:0 0 24px var(--cyan);transition:.3s}
+.play::before{content:"";border-left:20px solid var(--cyan);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:6px}
+.thumb:hover .play{background:var(--cyan);box-shadow:0 0 50px var(--cyan)}
+.thumb:hover .play::before{border-left-color:#020210}
+.badge{position:absolute;z-index:2;top:14px;left:14px;font-family:Orbitron;font-size:.62rem;letter-spacing:.2em;padding:6px 10px;background:var(--pink);color:#fff;box-shadow:0 0 16px var(--pink)}
+.card-body{padding:28px 30px 32px;transform:translateZ(30px)}
+.card-body .idx{font-family:Orbitron;font-size:.7rem;color:var(--pink);letter-spacing:.3em}
+.card-body h3{font-family:Orbitron;font-size:1.45rem;margin:6px 0 4px;letter-spacing:.04em}
+.card-body .sub{color:var(--cyan);font-size:.9rem;margin-bottom:14px}
+.card-body p{color:#c3c8e6;font-size:.95rem;margin-bottom:14px}
+.card-body ul{list-style:none;margin-bottom:18px}
+.card-body li{color:#b9bfdf;font-size:.9rem;padding-left:20px;position:relative;margin-bottom:6px}
+.card-body li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 8px var(--cyan)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:.72rem;padding:5px 10px;border:1px solid rgba(255,43,214,.4);color:#ffc6f3;background:rgba(255,43,214,.07);letter-spacing:.04em}
+
+/* EDUCATION */
+.edu{padding:34px 36px;display:flex;gap:28px;align-items:center;max-width:820px}
+.edu .icon{flex:none;width:70px;height:70px;border:2px solid var(--pink);display:grid;place-items:center;font-family:Orbitron;font-weight:900;color:var(--pink);box-shadow:0 0 20px rgba(255,43,214,.5);transform:rotate(45deg)}
+.edu .icon b{transform:rotate(-45deg)}
+.edu h3{font-family:Orbitron;font-size:1.2rem}
+.edu p{color:var(--muted)}
+
+/* CONTACT */
+.contact{text-align:center;padding:70px 30px;max-width:860px;margin:0 auto}
+.contact h3{font-family:Orbitron;font-size:clamp(1.5rem,3.2vw,2.3rem);margin-bottom:14px}
+.contact p{color:var(--muted);margin-bottom:34px}
+.contact .btns{justify-content:center}
+
+footer{text-align:center;padding:40px 6vw 50px;color:#5e6690;font-size:.8rem;font-family:Orbitron;letter-spacing:.15em}
+
+/* MODAL */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,1,8,.9);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:4vw}
+.modal.open{display:flex}
+.modal .frame{width:min(1100px,100%);aspect-ratio:16/9;border:1px solid var(--cyan);box-shadow:0 0 60px rgba(0,240,255,.35);position:relative;background:#000}
+.modal iframe{width:100%;height:100%;border:0}
+.modal .close{position:absolute;top:-46px;right:0;font-family:Orbitron;color:var(--cyan);background:none;border:1px solid var(--cyan);padding:8px 14px;cursor:pointer;letter-spacing:.15em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:860px){
+  nav ul{display:none}
+  .about{grid-template-columns:1fr}
+  section{padding:80px 6vw}
+  .edu{flex-direction:column;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){
+  .glitch::before,.glitch::after,.scroll-hint i{animation:none}
+  .reveal{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="scan"></div>
+<div class="vignette"></div>
+
+<nav>
+  <a href="#top" class="logo">F<span>A</span>.</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<main id="top">
+  <header class="hero">
+    <div class="tag">PORTFOLIO // 2026</div>
+    <h1><span class="glitch" data-text="FAIZA AFTAB">FAIZA AFTAB</span></h1>
+    <div class="role"><span id="typed"></span><span class="cursor">&nbsp;</span></div>
+    <p class="lead">I build immersive VR worlds, gameplay systems and AI driven simulations with Unity, Unreal and Blender.</p>
+    <div class="btns">
+      <a href="#projects" class="btn">View Projects</a>
+      <a href="#contact" class="btn alt">Get In Touch</a>
+    </div>
+    <div class="scroll-hint">SCROLL<i></i></div>
+  </header>
+
+  <section id="about">
+    <div class="sec-head reveal"><span class="num">01</span><h2>About Me</h2><span class="bar"></span></div>
+    <div class="about">
+      <div class="panel reveal">
+        <p>I'm a <strong>3D Virtual Simulation Engineer</strong> with a BS in Computer Games Development from <strong>Air University, Islamabad</strong>.</p>
+        <p>My work sits where games meet simulation: VR experiences for <strong>Meta Quest</strong>, real time gameplay systems, 3D environments modelled from scratch, and AI agents trained with <strong>reinforcement learning</strong>.</p>
+        <p>I enjoy turning a world into something you can step inside, interact with and believe in, from the first Blender model to the final optimised build running on a headset.</p>
+      </div>
+      <div class="stats">
+        <div class="panel stat reveal"><b>4</b><span>Featured Projects</span></div>
+        <div class="panel stat reveal"><b>VR</b><span>Meta Quest 2 / 3</span></div>
+        <div class="panel stat reveal"><b>1M</b><span>RL Training Steps</span></div>
+        <div class="panel stat reveal"><b>PGDC</b><span>Showcased Project</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="sec-head reveal"><span class="num">02</span><h2>Skills</h2><span class="bar"></span></div>
+    <div class="skills">
+      <div class="panel skill-box reveal">
+        <h3>Languages</h3>
+        <div class="chips"><span class="chip">C#</span><span class="chip">C++</span><span class="chip">Python</span></div>
+      </div>
+      <div class="panel skill-box reveal">
+        <h3>Engines &amp; Tools</h3>
+        <div class="chips"><span class="chip">Unity</span><span class="chip">Unreal Engine</span><span class="chip">Blender</span></div>
+      </div>
+      <div class="panel skill-box reveal">
+        <h3>Specialties</h3>
+        <div class="chips"><span class="chip">VR Development</span><span class="chip">Meta Quest</span><span class="chip">ML-Agents</span><span class="chip">3D Modelling</span><span class="chip">Multiplayer (Photon)</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="sec-head reveal"><span class="num">03</span><h2>Projects</h2><span class="bar"></span></div>
+    <div class="projects">
+
+      <article class="panel card reveal">
+        <div class="thumb" data-video="fsZPXE4E8Ng">
+          <img src="https://img.youtube.com/vi/fsZPXE4E8Ng/hqdefault.jpg" alt="Multiverse Odyssey gameplay" loading="lazy">
+          <div class="play"></div>
+        </div>
+        <div class="card-body">
+          <div class="idx">PROJECT 01</div>
+          <h3>Multiverse Odyssey</h3>
+          <div class="sub">VR action puzzle adventure · Meta Quest 2 / 3</div>
+          <p>A flood from Rawal Lake swamps an Islamabad inspired city and infected creatures rise from the water. The player solves puzzles, opens portals and crosses alternate worlds to collect artifact stones and restore balance.</p>
+          <ul>
+            <li>Portal system for travelling between worlds, each gated by a puzzle</li>
+            <li>Artifact stone collection and an infection that spreads through NPCs</li>
+            <li>Dynamic water simulation that floods the city in real time</li>
+            <li>VR movement, grab and portal activation on Quest joystick, grip and trigger</li>
+          </ul>
+          <div class="tags"><span>Unity 6</span><span>C#</span><span>VR</span><span>Meta Quest</span><span>Gameplay Systems</span></div>
+        </div>
+      </article>
+
+      <article class="panel card reveal">
+        <div class="thumb" data-video="LY2q54VLfMM">
+          <span class="badge">PGDC</span>
+          <img src="https://img.youtube.com/vi/LY2q54VLfMM/hqdefault.jpg" alt="Chroma Blast gameplay" loading="lazy">
+          <div class="play"></div>
+        </div>
+        <div class="card-body">
+          <div class="idx">PROJECT 02</div>
+          <h3>Chroma Blast</h3>
+          <div class="sub">Tactical multiplayer VR paintball · Team Lead</div>
+          <p>A VR paintball shooter for Meta Quest 2 and 3 with online multiplayer through Photon. Built by a team of three and presented at the Pakistan Game Development Conference (PGDC).</p>
+          <ul>
+            <li>Led and coordinated the team through development</li>
+            <li>Shooting, paint and scoring mechanics</li>
+            <li>VR aiming, movement and paintball gun handling</li>
+            <li>Quest optimisation for smooth standalone performance, plus level design and UI</li>
+          </ul>
+          <div class="tags"><span>Unity</span><span>C#</span><span>VR</span><span>Meta Quest</span><span>Photon</span><span>Multiplayer</span><span>Team Project</span></div>
+        </div>
+      </article>
+
+      <article class="panel card reveal">
+        <div class="thumb" data-video="q24-kmUfJ3E">
+          <img src="https://img.youtube.com/vi/q24-kmUfJ3E/hqdefault.jpg" alt="Soccer Twos reinforcement learning match" loading="lazy">
+          <div class="play"></div>
+        </div>
+        <div class="card-body">
+          <div class="idx">PROJECT 03</div>
+          <h3>Soccer Twos</h3>
+          <div class="sub">Reinforcement learning · 2v2 AI agents</div>
+          <p>A 2v2 soccer match where every player is an AI agent trained from scratch. No scripted behaviour and no pathfinding shortcuts: Blue and Orange teams learned to chase, intercept and defend on their own.</p>
+          <ul>
+            <li>Trained with PPO through the mlagents-learn workflow for 1,000,000 steps</li>
+            <li>Local training on an RTX 3070 Ti, from random movement to positional defence</li>
+            <li>Inference build with live scoreboard, timer and reset</li>
+            <li>Explores RL for training and behavioural simulators beyond entertainment</li>
+          </ul>
+          <div class="tags"><span>Unity ML-Agents</span><span>PPO</span><span>Python</span><span>C#</span><span>Reinforcement Learning</span></div>
+        </div>
+      </article>
+
+      <article class="panel card reveal">
+        <div class="thumb" data-video="B5AhICHwvpw">
+          <img src="https://img.youtube.com/vi/B5AhICHwvpw/hqdefault.jpg" alt="Quiet Shot 1 gameplay" loading="lazy">
+          <div class="play"></div>
+        </div>
+        <div class="card-body">
+          <div class="idx">PROJECT 04</div>
+          <h3>Quiet Shot 1</h3>
+          <div class="sub">Solo project · 3D environment and shooter</div>
+          <p>A 3D recreation of Air University's sports complex, designed and modelled from scratch, with shooting mechanics layered across the whole space.</p>
+          <ul>
+            <li>Full environment designed and modelled by me</li>
+            <li>Shooting mechanics throughout the complex</li>
+            <li>Playable basketball court with a working, on screen scoring system</li>
+          </ul>
+          <div class="tags"><span>Unity</span><span>Blender</span><span>C#</span><span>3D Modelling</span><span>Solo</span></div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="sec-head reveal"><span class="num">04</span><h2>Education</h2><span class="bar"></span></div>
+    <div class="panel edu reveal">
+      <div class="icon"><b>AU</b></div>
+      <div>
+        <h3>BS Computer Games Development</h3>
+        <p>Air University, Islamabad</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="panel contact reveal">
+      <div class="tag" style="justify-content:center">05 // CONTACT</div>
+      <h3>Let's build something immersive.</h3>
+      <p>Open to VR, simulation and game development roles, internships and collaborations.</p>
+      <div class="btns">
+        <a class="btn" href="mailto:faizaaftab57@gmail.com">faizaaftab57@gmail.com</a>
+        <a class="btn alt" href="https://www.linkedin.com/in/faiza-aftab-4a16b83a2" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>© <span id="yr">2026</span> FAIZA AFTAB · ISLAMABAD</footer>
+
+<div class="modal" id="modal">
+  <div class="frame">
+    <button class="close" id="close">CLOSE ✕</button>
+    <iframe id="player" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  </div>
+</div>
+
+<script>
+// Typewriter
+(function(){
+  const roles=["3D Virtual Simulation Engineer","VR Game Developer","Unity & Unreal Developer","Reinforcement Learning Explorer"];
+  const el=document.getElementById("typed");let r=0,i=0,del=false;
+  function tick(){
+    const w=roles[r];el.textContent=w.slice(0,i);
+    if(!del&&i<w.length){i++;setTimeout(tick,70)}
+    else if(!del){del=true;setTimeout(tick,1600)}
+    else if(i>0){i--;setTimeout(tick,35)}
+    else{del=false;r=(r+1)%roles.length;setTimeout(tick,300)}
+  }tick();
+})();
+// Reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+// 3D tilt cards
+if(matchMedia("(hover:hover)").matches){
+  document.querySelectorAll(".card").forEach(c=>{
+    c.addEventListener("mousemove",e=>{
+      const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+      c.style.transform="perspective(1000px) rotateY("+(x*7)+"deg) rotateX("+(-y*7)+"deg)";
+    });
+    c.addEventListener("mouseleave",()=>c.style.transform="");
+  });
+}
+// Video modal
+const modal=document.getElementById("modal"),player=document.getElementById("player");
+document.querySelectorAll(".thumb").forEach(t=>t.addEventListener("click",()=>{
+  player.src="https://www.youtube-nocookie.com/embed/"+t.dataset.video+"?autoplay=1&rel=0";modal.classList.add("open");
+}));
+function closeModal(){modal.classList.remove("open");player.src=""}
+document.getElementById("close").onclick=closeModal;
+modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
+document.getElementById("yr").textContent=new Date().getFullYear();
+</script>
+
+<script type="module">
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+
+const canvas=document.getElementById("bg");
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setSize(innerWidth,innerHeight);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x04020c);
+scene.fog=new THREE.FogExp2(0x04020c,0.035);
+const camera=new THREE.PerspectiveCamera(60,innerWidth/innerHeight,0.1,200);
+camera.position.set(0,0,9);
+
+const CYAN=0x00f0ff,PINK=0xff2bd6,VIOLET=0x8a5cff;
+const add=THREE.AdditiveBlending;
+
+// Core: layered wireframe polyhedra
+const core=new THREE.Group();scene.add(core);
+const outer=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.2,1)),new THREE.LineBasicMaterial({color:CYAN,transparent:true,opacity:.85,blending:add}));
+const mid=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.OctahedronGeometry(1.45,0)),new THREE.LineBasicMaterial({color:PINK,transparent:true,opacity:.9,blending:add}));
+const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(0.75,0),new THREE.MeshBasicMaterial({color:VIOLET,transparent:true,opacity:.35,blending:add}));
+const glow=new THREE.Mesh(new THREE.SphereGeometry(0.5,24,24),new THREE.MeshBasicMaterial({color:CYAN,transparent:true,opacity:.25,blending:add}));
+core.add(outer,mid,inner,glow);
+// Orbit rings
+const rings=[];
+[[3.0,CYAN,1.1],[3.5,PINK,-0.6],[4.1,VIOLET,0.35]].forEach(([r,c,s])=>{
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(r,0.012,8,160),new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:.6,blending:add}));
+  ring.rotation.x=Math.random()*Math.PI;ring.rotation.y=Math.random()*Math.PI;ring.userData.s=s;core.add(ring);rings.push(ring);
+  const dot=new THREE.Mesh(new THREE.SphereGeometry(0.07,12,12),new THREE.MeshBasicMaterial({color:c}));
+  dot.position.x=r;ring.add(dot);
+});
+
+// Starfield particles
+const N=2200,pos=new Float32Array(N*3),col=new Float32Array(N*3);
+const cA=new THREE.Color(CYAN),cB=new THREE.Color(PINK),cC=new THREE.Color(0xffffff);
+for(let i=0;i<N;i++){
+  pos[i*3]=(Math.random()-.5)*90;pos[i*3+1]=(Math.random()-.5)*60;pos[i*3+2]=(Math.random()-.5)*90;
+  const c=[cA,cB,cC][Math.floor(Math.random()*3)];col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;
+}
+const pg=new THREE.BufferGeometry();
+pg.setAttribute("position",new THREE.BufferAttribute(pos,3));
+pg.setAttribute("color",new THREE.BufferAttribute(col,3));
+const stars=new THREE.Points(pg,new THREE.PointsMaterial({size:0.09,vertexColors:true,transparent:true,opacity:.85,blending:add,depthWrite:false}));
+scene.add(stars);
+
+// Synthwave grid floor
+const grid=new THREE.GridHelper(120,80,PINK,CYAN);
+grid.material.transparent=true;grid.material.opacity=.28;grid.material.blending=add;
+grid.position.y=-5;scene.add(grid);
+const grid2=grid.clone();grid2.position.y=9;grid2.material=grid.material.clone();grid2.material.opacity=.08;scene.add(grid2);
+
+// Floating shards
+const shards=[];
+for(let i=0;i<26;i++){
+  const g=[new THREE.OctahedronGeometry(.25),new THREE.TetrahedronGeometry(.3),new THREE.BoxGeometry(.3,.3,.3)][i%3];
+  const m=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:[CYAN,PINK,VIOLET][i%3],transparent:true,opacity:.7,blending:add}));
+  m.position.set((Math.random()-.5)*26,(Math.random()-.5)*14,(Math.random()-.5)*16-4);
+  m.userData={rx:Math.random()*.02,ry:Math.random()*.02,f:Math.random()*Math.PI*2};
+  scene.add(m);shards.push(m);
+}
+
+// Interaction
+const mouse={x:0,y:0};let scrollY=0;
+addEventListener("mousemove",e=>{mouse.x=e.clientX/innerWidth-.5;mouse.y=e.clientY/innerHeight-.5});
+addEventListener("scroll",()=>{scrollY=window.scrollY});
+function layout(){
+  const wide=innerWidth>860;
+  core.position.x=wide?3.6:0;core.position.y=wide?0:1.2;
+  core.scale.setScalar(wide?1:0.75);
+}
+layout();
+addEventListener("resize",()=>{
+  camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);layout();
+});
+
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const clock=new THREE.Clock();
+function animate(){
+  const t=clock.getElapsedTime(),sp=reduce?0.2:1;
+  const s=scrollY/innerHeight;
+  outer.rotation.y=t*.15*sp+s*.8;outer.rotation.x=t*.08*sp;
+  mid.rotation.y=-t*.3*sp;mid.rotation.z=t*.2*sp+s;
+  inner.rotation.x=t*.5*sp;inner.rotation.y=t*.4*sp;
+  glow.scale.setScalar(1+Math.sin(t*2)*.15);
+  rings.forEach(r=>{r.rotation.z+=0.004*r.userData.s*sp});
+  stars.rotation.y=t*.01*sp;
+  grid.position.z=(t*1.8*sp)%1.5;grid2.position.z=-(t*1.2*sp)%1.5;
+  shards.forEach(m=>{m.rotation.x+=m.userData.rx*sp;m.rotation.y+=m.userData.ry*sp;m.position.y+=Math.sin(t+m.userData.f)*.003*sp});
+  // camera: parallax + scroll fly-through
+  camera.position.x+=(mouse.x*1.6-camera.position.x)*.04;
+  camera.position.y+=(-mouse.y*1.0-s*1.2-camera.position.y)*.04;
+  camera.position.z=9+Math.min(s,4)*1.5;
+  camera.lookAt(core.position.x*.4,-s*.8,0);
+  renderer.render(scene,camera);
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
