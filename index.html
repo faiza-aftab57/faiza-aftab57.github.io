@@ -19,6 +19,7 @@ body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-ser
 #bg{position:fixed;inset:0;z-index:0;display:block}
 .scan{position:fixed;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);mix-blend-mode:overlay}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at center,transparent 45%,rgba(0,0,0,.75) 100%)}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(4,2,12,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);opacity:0}
 main,nav,footer{position:relative;z-index:2}
 a{color:inherit;text-decoration:none}
 
@@ -139,6 +140,8 @@ footer{text-align:center;padding:40px 6vw 50px;color:#5e6690;font-size:.8rem;fon
   .about{grid-template-columns:1fr}
   section{padding:80px 6vw}
   .edu{flex-direction:column;text-align:center}
+  .hero .role,.hero p.lead{text-shadow:0 0 10px #04020c,0 0 22px #04020c,0 0 34px #04020c}
+  .hero p.lead{color:#c8cdea}
 }
 @media(prefers-reduced-motion:reduce){
   .glitch::before,.glitch::after,.scroll-hint i{animation:none}
@@ -148,6 +151,7 @@ footer{text-align:center;padding:40px 6vw 50px;color:#5e6690;font-size:.8rem;fon
 </head>
 <body>
 <canvas id="bg"></canvas>
+<div class="veil" id="veil"></div>
 <div class="scan"></div>
 <div class="vignette"></div>
 
@@ -366,6 +370,10 @@ document.getElementById("close").onclick=closeModal;
 modal.addEventListener("click",e=>{if(e.target===modal)closeModal()});
 addEventListener("keydown",e=>{if(e.key==="Escape")closeModal()});
 document.getElementById("yr").textContent=new Date().getFullYear();
+// Blur the 3D background as the page scrolls
+const veil=document.getElementById("veil");
+function blurBg(){veil.style.opacity=Math.min(window.scrollY/(innerHeight*.45),1)}
+addEventListener("scroll",blurBg,{passive:true});blurBg();
 </script>
 
 <script type="module">
